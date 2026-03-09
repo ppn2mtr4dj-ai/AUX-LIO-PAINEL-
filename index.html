@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUXILIO FFH4X - Login</title>
+    <style>
+        :root { --gold: #f1c40f; --bg: #141418; }
+        body { background: #000; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        
+        /* TELA DE LOGIN */
+        #loginScreen { width: 350px; background: var(--bg); border: 2px solid var(--gold); border-radius: 15px; padding: 30px; text-align: center; box-shadow: 0 0 20px rgba(241, 196, 15, 0.3); }
+        #loginScreen h2 { color: var(--gold); margin-bottom: 20px; }
+        #loginScreen input { width: 90%; padding: 12px; border-radius: 8px; border: 1px solid #333; background: #000; color: #fff; margin-bottom: 15px; text-align: center; font-weight: bold; }
+        #loginScreen button { width: 100%; padding: 12px; background: var(--gold); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+
+        /* MENU PRINCIPAL (Escondido no início) */
+        #mainMenu { display: none; width: 480px; height: 340px; background: var(--bg); border: 2px solid var(--gold); border-radius: 15px; flex-direction: column; overflow: hidden; position: relative; }
+        
+        /* [Estilos do menu anterior aqui para manter o visual...] */
+        .header { padding: 12px; text-align: center; border-bottom: 1px solid #222; color: var(--gold); position: relative; }
+        .main-content { display: flex; flex: 1; }
+        .sidebar { width: 90px; background: #0d0d11; border-right: 1px solid #222; display: flex; flex-direction: column; }
+        .nav-item { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #888; cursor: pointer; font-size: 0.7rem; }
+        .nav-item.active { color: var(--gold); }
+        .panel { flex: 1; padding: 20px; color: #fff; display: none; }
+        .panel.active { display: block; }
+        .btn-game { width: 100%; background: var(--gold); padding: 12px; border: none; border-radius: 8px; font-weight: bold; margin-top: 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div id="loginScreen">
+        <h2>AUXILIO FFH4X</h2>
+        <p style="color: #888; font-size: 0.8rem;">INSIRA SUA KEY PARA ACESSAR</p>
+        <input type="text" id="keyInput" placeholder="PIETRO-00000">
+        <button onclick="verifyKey()">VERIFICAR E ENTRAR</button>
+        <p id="errorMsg" style="color: red; font-size: 0.8rem; margin-top: 10px; display: none;">KEY INVÁLIDA OU EXPIRADA!</p>
+    </div>
+
+    <!-- MENU PRINCIPAL -->
+    <div id="mainMenu">
+        <div class="header">
+            <h3>AUXILIO FFH4X</h3>
+            <span style="position:absolute; right:15px; top:15px">🔔</span>
+        </div>
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="nav-item active" onclick="tab('p1', this)"><span>🎯 Precision</span></div>
+                <div class="nav-item" onclick="tab('p2', this)"><span>🛠️ Auxílio</span></div>
+                <div class="nav-item" onclick="tab('p3', this)"><span>⚡ Perform</span></div>
+            </div>
+            
+            <div id="p1" class="panel active">
+                <h4>🎯 Precision Settings</h4>
+                <label><input type="checkbox"> Aimbot Ativado</label><br><br>
+                <label><input type="checkbox"> Aimlock</label>
+            </div>
+
+            <div id="p2" class="panel">
+                <h4>🛠️ Auxílio</h4>
+                <label><input type="checkbox"> Anti Tremedeira</label><br><br>
+                <label><input type="checkbox"> Precisão Máxima</label>
+            </div>
+
+            <div id="p3" class="panel">
+                <h4>⚡ Performance</h4>
+                <label><input type="checkbox"> 120 FPS</label>
+                <button class="btn-game">ABRIR JOGO</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function verifyKey() {
+            const input = document.getElementById('keyInput').value;
+            const error = document.getElementById('errorMsg');
+            
+            // Busca no localStorage (simulando banco de dados)
+            const keys = JSON.parse(localStorage.getItem('active_keys')) || [];
+            const validKey = keys.find(k => k.key === input);
+
+            if (validKey) {
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('mainMenu').style.display = 'flex';
+                alert(`Bem-vindo, ${validKey.user}! Acesso liberado.`);
+            } else {
+                error.style.display = 'block';
+            }
+        }
+
+        function tab(id, el) {
+            document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            el.classList.add('active');
+        }
+    </script>
+</body>
+</html>
